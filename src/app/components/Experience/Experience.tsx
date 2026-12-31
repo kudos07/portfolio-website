@@ -10,8 +10,8 @@ const EXPERIENCES = [
     location: "Bangalore, KA, India",
     bullets: [
       "Served as a founding engineer on the Domain-Specific Language Model (DSLM) team.",
-      "Built a supervised multiclass classification pipeline to predict RFx categories (RFI, RFP, or RFQ) from structured sourcing data.",
-      "Prepared 20,000 records from Amazon S3 through exploratory analysis, cleaning, and preprocessing. Used sourcing domain knowledge and Claude Opus 5.5 to correct labels, then stratified the training, validation, and test splits to preserve class proportions.",
+      "Built a supervised multiclass classification pipeline to predict RFx categories (RFI, RFP, or RFQ) from unstructured sourcing data.",
+      "Prepared 400,000 records from Amazon S3 through exploratory analysis, cleaning, and preprocessing. Used sourcing domain knowledge and Claude Opus 5.5 to correct labels, then stratified the training, validation, and test splits to preserve class proportions.",
       "Fine-tuned and benchmarked Gemma, GPT-OSS 20B, NVIDIA Nemotron, and Lightning with LoRA on Amazon SageMaker. Achieved 99% accuracy and a 98% F1 score on held-out production data. Deployed via Amazon Bedrock, then switched inference from GPT-OSS 20B to Laya, cutting hourly costs by 71.5% from $4.71 to $1.34.",
       "Built a Python and JavaScript framework to evaluate 11 production Sourcing agents across 100–150 customer sessions each week using New Relic and Metabase logs.",
       "Designed LLM-as-a-judge prompts and scoring rubrics for Claude Sonnet 5.5 on Amazon Bedrock to assess groundedness, faithfulness, and output quality. Combined automated validation with manual review.",
