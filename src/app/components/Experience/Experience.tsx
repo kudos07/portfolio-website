@@ -8,8 +8,20 @@ const EXPERIENCES = [
     company: "Coupa",
     duration: "Jul 2026 - Present",
     location: "Bangalore, KA, India",
-    bullets: [],
-    tech: [],
+    bullets: [
+      "Served as a founding engineer on the Domain-Specific Language Model (DSLM) team.",
+      "Built a supervised multiclass classification pipeline to predict RFx categories (RFI, RFP, or RFQ) from structured sourcing data.",
+      "Prepared 20,000 records from Amazon S3 through exploratory analysis, cleaning, and preprocessing. Used sourcing domain knowledge and Claude Opus 5.5 to correct labels, then stratified the training, validation, and test splits to preserve class proportions.",
+      "Fine-tuned and benchmarked Gemma, GPT-OSS 20B, NVIDIA Nemotron, and Lightning with LoRA on Amazon SageMaker. Achieved 99% accuracy and a 98% F1 score on held-out production data. Deployed via Amazon Bedrock, then switched inference from GPT-OSS 20B to Laya, cutting hourly costs by 71.5% from $4.71 to $1.34.",
+      "Built a Python and JavaScript framework to evaluate 11 production Sourcing agents across 100–150 customer sessions each week using New Relic and Metabase logs.",
+      "Designed LLM-as-a-judge prompts and scoring rubrics for Claude Sonnet 5.5 on Amazon Bedrock to assess groundedness, faithfulness, and output quality. Combined automated validation with manual review.",
+      "Built a centralized dashboard with aggregate and per-agent evaluation reports, expanding coverage from one early access customer to all customers.",
+      "Optimized six production agents by caching results, selecting models, and removing redundant calls. Reduced costs from $4.50–$6.00 to $0.30–$0.50 per session while maintaining output quality.",
+    ],
+    tech: [
+      "Python", "JavaScript", "Amazon S3", "Amazon SageMaker", "Amazon Bedrock",
+      "LoRA", "Claude", "New Relic", "Metabase",
+    ],
   },
   {
     role: "AI Software Research Volunteer",
@@ -113,24 +125,18 @@ export default function Experience() {
               </button>
 
               <div
-                className={`overflow-hidden transition-all duration-500 ${
-                  openIndex === i ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"
+                className={`grid transition-all duration-500 ${
+                  openIndex === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                 }`}
               >
-                <div className="pb-6 pr-8">
-                  {exp.bullets.length > 0 ? (
-                    <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-soft)]">
-                      {exp.bullets.map((b, idx) => (
-                        <li key={idx}>{b}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-sm italic text-[var(--text-soft)]">
-                      Early in role — details coming soon.
-                    </p>
-                  )}
+                <div className="min-h-0 overflow-hidden pr-8">
+                  <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-soft)]">
+                    {exp.bullets.map((b, idx) => (
+                      <li key={idx}>{b}</li>
+                    ))}
+                  </ul>
                   {exp.tech?.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-2 pb-6">
                       {exp.tech.map((t, idx) => (
                         <span key={idx} className="tag">
                           {t}
